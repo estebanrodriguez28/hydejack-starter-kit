@@ -1,14 +1,111 @@
+$gray-bg: rgba(255, 255, 255, 0.033);
+$dark-mode-body-bg: hsl(200.8695652174, 5.9895833333%, 17.5%);
+$tablet-bp: 768px;
 .dl-table {
   a {
-    @supports ((text-decoration-thickness: initial) and (text-underline-offset: initial)) {
-      text-underline-offset: .8rem;
+    @supports (
+      (text-decoration-thickness: initial) and (text-underline-offset: initial)
+    ) {
+      text-underline-offset: 0.8rem;
     }
-    @supports not ((text-decoration-thickness: initial) and (text-underline-offset: initial)) {
-      padding-bottom: .45rem;
+    @supports not (
+      (text-decoration-thickness: initial) and (text-underline-offset: initial)
+    ) {
+      padding-bottom: 0.45rem;
     }
   }
 
-  .btn, .gumroad-button  {
+  .btn,
+  .gumroad-button {
     margin: 1rem 0;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  @media screen and (min-width: $tablet-bp) {
+    grid-template-columns: 1fr 1fr;
+  }
+  gap: 25px;
+
+  .project {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    background-color: var(--gray-bg);
+    color: var(--gray-text);
+    gap: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.75rem;
+    box-shadow: 2px 2px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+    .view {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 1;
+    }
+    &__content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0 2rem;
+      h2 {
+        font-size: 1.15rem;
+        z-index: 2;
+      }
+      p {
+        font-size: 0.85rem;
+        margin: 0.5rem 0 2rem 0;
+      }
+    }
+    // Skill Tags
+    &__tags {
+      margin-top: auto;
+      ul {
+        display: flex;
+
+        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        border: 2px solid var(--accent-color-faded);
+        position: relative;
+        padding: 5px 10px;
+        margin: 0px 10px 10px 0px;
+        border-radius: 5px;
+        z-index: 2;
+        transition: border 0.3s;
+        &:hover {
+          border: 2px solid var(--accent-color);
+        }
+      }
+    }
+    &__links {
+      display: flex;
+      gap: 10px;
+      a {
+        font-size: 1.2rem;
+        z-index: 2;
+        transition: transform 0.3s;
+        &:hover {
+          transform: translateY(-2px);
+          cursor: pointer;
+        }
+      }
+    }
+
+    h2 {
+      margin: 0;
+    }
+    &:hover {
+      transform: translateY(-6px);
+      cursor: pointer;
+    }
   }
 }

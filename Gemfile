@@ -33,7 +33,7 @@ gem "jekyll-theme-hydejack", "~> 9.1"
 gem "kramdown-math-katex"
 
 # A JavaScript runtime for Ruby that helps with running the katex gem above.
-gem "duktape"
+#gem "duktape"
 
 # Required for `jekyll serve` in Ruby 3
 gem "webrick"
@@ -53,6 +53,7 @@ group :jekyll_plugins do
   gem "jekyll-sitemap"
   gem "jekyll-titles-from-headings"
   gem "jekyll-include-cache"
+  gem 'jekyll-commonmark'
 
   # Non-Github Pages plugins:
   gem "jekyll-last-modified-at"
